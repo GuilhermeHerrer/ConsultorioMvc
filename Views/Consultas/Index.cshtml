@@ -1,0 +1,32 @@
+﻿@model IEnumerable<ConsultorioAPI.Models.ConsultaView>
+
+<h2>Lista Consultas</h2>
+
+<a asp-action="CriarConsulta" class="btn btn-primary mb-3">Nova Consulta</a>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Data e Hora</th>
+            <th>Observações</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.DataHora</td>
+                <td>@c.Observacoes</td>
+                <td>@c.PacienteNome</td>
+                <td>@c.MedicoNome</td>
+                <td>
+                    <a href="/Consultas/EditarConsulta/@c.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="/Consultas/DeletarConsulta/@c.Id" class="btn btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

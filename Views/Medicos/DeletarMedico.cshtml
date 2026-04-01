@@ -1,0 +1,23 @@
+﻿@model ConsultorioAPI.Models.MedicoView;
+
+<h2>Excluir Médico</h2>
+<h4 class="text-danger">Tem certeza que deseja excluir este médico?</h4>
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Nome</dt>
+        <dd class="col-sm-9">@Model.Nome</dd>
+
+        <dt class="col-sm-3">CRM</dt>
+        <dd class="col-sm-9">@Model.Crm</dd>
+
+        <dt class="col-sm-3">Consultório</dt>
+        <dd class="col-sm-9">@Model.NomeConsultorio</dd>
+        <form asp-action="Deletar" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirmar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+
+</div>

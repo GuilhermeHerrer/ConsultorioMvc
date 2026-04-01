@@ -1,0 +1,52 @@
+﻿@model ConsultorioAPI.Models.ConsultaView
+
+<h1>Editar Consulta</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditarConsulta" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id"/>
+
+            <div class="mb-3">
+                <label asp-for="DataHora" class="form-label"></label>
+                <input asp-for="DataHora" type="datetime-local" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Observacoes" class="form-label"></label>
+                <input asp-for="Observacoes" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="MedicoId" class="form-label">Médico</label>
+                <select asp-for="MedicoId" class="form-select">
+                    <option>Selecione um médico</option>
+                    @if (ViewBag.Medicos != null)
+                    {
+                        @foreach (var medico in ViewBag.Medicos)
+                        {
+                            <option value="@medico.Id">@medico.Nome</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="PacienteId" class="form-label">Paciente</label>
+                <select asp-for="PacienteId" class="form-select">
+                    <option>Selecione um paciente</option>
+                    @if (ViewBag.Pacientes != null)
+                    {
+                        @foreach (var paciente in ViewBag.Pacientes)
+                        {
+                            <option value="@paciente.Id">@paciente.Nome</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Atualizar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>

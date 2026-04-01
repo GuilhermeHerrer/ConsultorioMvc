@@ -1,0 +1,30 @@
+﻿@model ConsultorioAPI.Models.ConsultorioView
+
+<h1>Editar Consultório</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md=4">
+        <form asp-action="EditarConsultorio" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" class="fomr-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Cep" class="form-label"></label>
+                <input asp-for="Cep" class="fomr-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Numero" class="form-label"></label>
+                <input asp-for="Numero" class="fomr-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Atualizar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>

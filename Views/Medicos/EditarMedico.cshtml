@@ -1,0 +1,36 @@
+﻿@model ConsultorioAPI.Models.MedicoView
+
+<h1>Editar Médico</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md=4">
+        <form asp-action="EditarMedico" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Crm" class="form-label"></label>
+                <input asp-for="Crm" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConsultorioId" class="form-label">Consultório</label>
+                <select asp-for="ConsultorioId" class="form-select">
+                    <option>Selecione um consultório</option>
+                    @foreach (var consultorio in ViewBag.Consultorios)
+                    {
+                        <option value="@consultorio.Id">@consultorio.Nome</option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Atualizar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
