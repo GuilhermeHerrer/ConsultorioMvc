@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ConsultorioAPI.Models.PacienteView>
+
+<h1>Lista Pacientes</h1>
+<a href="/Pacientes/CriarPaciente" class="btn btn-primary mb-3">Nova Paciente</a>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>CPF</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var p in Model)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>@p.Email</td>
+                <td>@p.CPF</td>
+                <td>
+                    <a href="/Pacientes/EditarPaciente/@p.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="/Pacientes/DeletarPaciente/@p.Id" class="btn btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+﻿@model ConsultorioAPI.Models.PacienteView
+
+<h1>Cadastro de Paciente</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md=4">
+        <form asp-action="CriarPaciente" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" class="fomr-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="fomr-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="CPF" class="form-label"></label>
+                <input asp-for="CPF" class="fomr-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
